@@ -1,0 +1,110 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Maximum number of students
+const int MAX_STUDENTS = 50;
+
+// Function to input student records
+void inputStudentRecords(int rollNumbers[], string names[], int marks[], int &totalStudents)
+{
+    cout << "Enter number of students: ";
+    cin >> totalStudents;
+
+    for(int i = 0; i < totalStudents; i++)
+    {
+        cout << "\nStudent " << i+1 << ":\n";
+        cout << "Enter Roll Number: ";
+        cin >> rollNumbers[i];
+        cin.ignore(); // Clear input buffer
+        cout << "Enter Name: ";
+        getline(cin, names[i]);
+        cout << "Enter Marks: ";
+        cin >> marks[i];
+    }
+}
+
+// Function to display all student records
+void displayStudentRecords(int rollNumbers[], string names[], int marks[], int totalStudents)
+{
+    cout << "\nStudent Records:\n";
+    cout << "---------------------------------------\n";
+    cout << "Roll Number\tName\t\tMarks\n";
+    cout << "---------------------------------------\n";
+
+    for(int i = 0; i < totalStudents; i++)
+    {
+        cout << rollNumbers[i] << "\t\t" 
+             << names[i] << "\t\t" 
+             << marks[i] << endl;
+    }
+}
+
+// Function to search for a student by roll number
+void searchStudent(int rollNumbers[], string names[], int marks[], int totalStudents)
+{
+    int roll;
+    cout << "\nEnter Roll Number to search: ";
+    cin >> roll;
+
+    bool found = false;
+    for(int i = 0; i < totalStudents; i++)
+    {
+        if(rollNumbers[i] == roll)
+        {
+            cout << "Student Found: \n";
+            cout << "Roll Number: " << rollNumbers[i] << "\n";
+            cout << "Name: " << names[i] << "\n";
+            cout << "Marks: " << marks[i] << "\n";
+            found = true;
+            break;
+        }
+    }
+
+    if(!found)
+    {
+        cout << "Student with Roll Number " << roll << " not found.\n";
+    }
+}
+
+// Main function
+int main()
+{
+    int rollNumbers[MAX_STUDENTS];
+    string names[MAX_STUDENTS];
+    int marks[MAX_STUDENTS];
+    int totalStudents = 0;
+
+    int choice;
+    do
+    {
+        cout << "\n--- Student Management System ---\n";
+        cout << "1. Add Student Records\n";
+        cout << "2. Display Student Records\n";
+        cout << "3. Search Student by Roll Number\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch(choice)
+        {
+            case 1:
+                inputStudentRecords(rollNumbers, names, marks, totalStudents);
+                break;
+            case 2:
+                displayStudentRecords(rollNumbers, names, marks, totalStudents);
+                break;
+            case 3:
+                searchStudent(rollNumbers, names, marks, totalStudents);
+                break;
+            case 4:
+                cout << "Exiting program. Goodbye!\n";
+                break;
+            default:
+                cout << "Invalid choice! Please try again.\n";
+        }
+
+    } while(choice != 4);
+
+    return 0;
+}
